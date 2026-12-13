@@ -31,9 +31,15 @@ This is an unofficial fan mod. It is not approved or endorsed by CD PROJEKT RED.
 
 ## Install from the ZIP
 
-1. Close the game.
-2. Extract `Mods/modFourPotions` from the ZIP into the game folder. You should have `The Witcher 3/Mods/modFourPotions/content/`.
-3. Open a terminal in the folder that contains `patch_input.py`. Run this command with Python 3.11 or later:
+### Requirements
+- Python 3.11 or later
+
+### Installation steps
+
+1. Download `FourPotions-*.zip` from [the latest release](https://github.com/tecochard/the-witcher-3-mods/releases/latest).
+2. Close the game.
+3. Extract `Mods/modFourPotions` from the ZIP into the game folder. You should have `The Witcher 3/Mods/modFourPotions/content/`.
+4. Open a terminal in the folder that contains `patch_input.py`. Run this command with Python 3.11 or later:
 
    ```sh
    python3 patch_input.py "/path/to/input.settings"
@@ -42,8 +48,8 @@ This is an unofficial fan mod. It is not approved or endorsed by CD PROJEKT RED.
    - **Windows:** `Documents\The Witcher 3\input.settings`. Use `py -3` instead of `python3` if needed.
    - **Steam on Linux with Proton:** look in your Steam library for `steamapps/compatdata/292030/pfx/drive_c/users/steamuser/Documents/The Witcher 3/input.settings`.
 
-   The script only changes the D-pad bindings needed by the mod in `[Exploration]` and `[Combat]`. It saves a backup named `input.settings.before-FourPotions` next to the original file. If you use Steam Input, set the D-pad to send controller buttons rather than keyboard keys.
-4. Start the game.
+   The script only changes the D-pad bindings needed by the mod in `[Exploration]` and `[Combat]`. It saves a backup named `input.settings.before-FourPotions` next to the original file.
+5. Start the game.
 
 ## Uninstall
 
