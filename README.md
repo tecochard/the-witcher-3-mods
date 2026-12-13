@@ -1,62 +1,76 @@
 # Four Potions — The Witcher 3
 
-Quatre potions sur la croix directionnelle, avec un raccourci par case dans l’inventaire et les quatre potions visibles dans le HUD de combat. Les commandes passent par des entrées manette natives.
+Use the D-pad to drink four different potions. Each inventory slot shows its shortcut, and all four potions are visible in the combat HUD. The mod uses native controller inputs.
 
-Version de référence : **The Witcher 3 Remastered 5.02**, testée sur **Steam sous Linux/Proton**.
+Tested with **The Witcher 3 Remastered 5.02** on **Steam under Linux with Proton**.
 
-## Commandes
+## Screenshots
 
-| Case dans l’inventaire | Gauche | Droite |
+**Inventory:** Each consumable slot shows its D-pad shortcut in the top-left corner.
+
+![The inventory with a D-pad icon on each of the four consumable slots.](docs/screenshots/inventory.webp)
+
+**In-game HUD:** All four equipped consumables appear next to their D-pad shortcuts.
+
+![The in-game HUD showing four consumables with up, right, down, and left D-pad shortcuts.](docs/screenshots/hud.webp)
+
+## Controls
+
+| Inventory slots | Left | Right |
 |---|:---:|:---:|
-| En haut | ↑ | → |
-| En bas | ← | ↓ |
+| Top | ↑ | → |
+| Bottom | ← | ↓ |
 
-- À pied, un appui court boit la potion de la case correspondante.
-- Un appui long sur **←** ou **→** (~0,3 s) dégaine ou rengaine l’épée **acier** ou **argent**.
-- En combat, le HUD manette présente les raccourcis **↑ → ↓ ←** de haut en bas.
-- Les icônes de l’inventaire apparaissent en mode manette. Les potions restent dans leurs cases existantes.
-- Le clavier, le menu radial et les commandes à cheval et en nage conservent leurs raccourcis.
+- On foot, tap a direction to drink the potion in that slot.
+- Hold **←** for about 0.3 seconds to draw or sheathe the **steel sword**. Hold **→** for the **silver sword**.
+- In combat, the controller HUD shows **↑ → ↓ ←** from top to bottom.
+- The inventory shows the icons in controller mode. Your potions stay in their slots.
+- The keyboard, radial menu, riding, and swimming controls stay the same.
 
-## Installer le ZIP
+## Install from the ZIP
 
-1. Quitter complètement le jeu.
-2. Extraire `Mods/modFourPotions` du ZIP dans le dossier du jeu. Le chemin doit être `The Witcher 3/Mods/modFourPotions/content/`.
-3. Depuis le dossier où se trouve `patch_input.py`, appliquer les raccourcis avec Python 3.11 ou plus récent :
+1. Close the game.
+2. Extract `Mods/modFourPotions` from the ZIP into the game folder. You should have `The Witcher 3/Mods/modFourPotions/content/`.
+3. Open a terminal in the folder that contains `patch_input.py`. Run this command with Python 3.11 or later:
 
    ```sh
-   python3 patch_input.py "/chemin/vers/input.settings"
+   python3 patch_input.py "/path/to/input.settings"
    ```
 
-   - Windows : `Documents\The Witcher 3\input.settings` (utiliser `py -3` à la place de `python3` si nécessaire).
-   - Steam sous Linux/Proton : dans la bibliothèque Steam, `steamapps/compatdata/292030/pfx/drive_c/users/steamuser/Documents/The Witcher 3/input.settings`.
+   - **Windows:** `Documents\The Witcher 3\input.settings`. Use `py -3` instead of `python3` if needed.
+   - **Steam on Linux with Proton:** look in your Steam library for `steamapps/compatdata/292030/pfx/drive_c/users/steamuser/Documents/The Witcher 3/input.settings`.
 
-   Le script ne modifie que les affectations du mod dans `[Exploration]` et `[Combat]`. Il crée `input.settings.before-FourPotions` à côté du fichier original. Si Steam Input est actif, les directions doivent sortir comme boutons de **manette**, sans émulation de touches clavier.
-4. Relancer le jeu.
+   The script only changes the D-pad bindings needed by the mod in `[Exploration]` and `[Combat]`. It saves a backup named `input.settings.before-FourPotions` next to the original file. If you use Steam Input, set the D-pad to send controller buttons rather than keyboard keys.
+4. Start the game.
 
-## Désinstaller
+## Uninstall
 
-Jeu fermé, exécuter `python3 patch_input.py --undo "/chemin/vers/input.settings"`, puis retirer `Mods/modFourPotions`. Le script restaure les affectations de la croix directionnelle depuis la copie d’origine tout en conservant les autres réglages.
+Close the game. Run `python3 patch_input.py --undo "/path/to/input.settings"`, then remove `Mods/modFourPotions`. The script restores the D-pad bindings from the backup and keeps your other settings.
 
-Four Potions remplace les ressources Flash `hud_iteminfo.redswf` et `panel_inventory.redswf`. Un autre mod qui remplace l’une d’elles nécessitera un patch de compatibilité.
+Four Potions replaces `hud_iteminfo.redswf` and `panel_inventory.redswf`. Other mods that replace either file need a compatibility patch.
 
-## Reconstruire le mod
+## Build the mod
 
-Outils : Git, Python 3.11 ou plus récent, une installation locale du jeu et [JPEXS FFDec 26.6.0](https://github.com/jindrapetrik/jpexs-decompiler/releases/tag/version26.6.0) avec Java. Les utilitaires de lecture et de fabrication des archives proviennent de [Smooth UI Remastered](https://github.com/exscape/SmoothUIRemastered), fixé à une révision dans le sous-module `tools/smoothui`.
+You need Git, Python 3.11 or later, a local copy of the game, and [JPEXS FFDec 26.6.0](https://github.com/jindrapetrik/jpexs-decompiler/releases/tag/version26.6.0) with Java. The build uses tools from [Smooth UI Remastered](https://github.com/exscape/SmoothUIRemastered). The `tools/smoothui` submodule points to the exact version used.
 
 ```sh
 git submodule update --init
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python build.py \
-  --game-dir "/chemin/vers/The Witcher 3" \
-  --ffdec "/chemin/vers/ffdec.jar"
+  --game-dir "/path/to/The Witcher 3" \
+  --ffdec "/path/to/ffdec.jar"
 ```
 
-Sous Windows, utiliser `.venv\Scripts\python.exe`. Si Java n’est pas dans le `PATH`, passer son chemin avec `--java`. Le ZIP est créé dans `dist/FourPotions-0.1.0.zip`.
+On Windows, use `.venv\Scripts\python.exe`. If Java is not on your `PATH`, pass its path with `--java`. The build creates `dist/FourPotions-0.1.0.zip`.
 
-- `modFourPotions/content/scripts/` : raccourcis, logique des potions et du HUD.
-- `patches/` : deltas ActionScript du HUD et de l’inventaire.
-- `build.py` : extrait les deux ressources depuis le jeu local, applique les patchs et construit le ZIP. Il ne modifie pas le jeu.
-- `patch_input.py` : installe et retire les affectations.
+- `modFourPotions/content/scripts/`: controller bindings, potion logic, and HUD logic.
+- `patches/`: ActionScript changes for the HUD and inventory.
+- `build.py`: extracts both files from your local game, applies the patches, and builds the ZIP. It does not change your game files.
+- `patch_input.py`: adds or removes the D-pad bindings.
 
-Les fichiers Flash d’origine et les archives générées ne sont pas suivis dans Git. Si une mise à jour du jeu empêche un patch de s’appliquer, comparer le nouveau code ActionScript au patch correspondant, puis vérifier en jeu l’inventaire, les quatre raccourcis et les deux épées.
+Git does not track the original Flash files or the generated ZIP. If a game update breaks a patch, compare the new ActionScript with the patch. Then test the inventory, all four shortcuts, and both swords in game.
+
+## Use of AI
+
+I used ChatGPT to help write the code, patch the UI, and package the mod. I chose the layout and tested the mod in game.

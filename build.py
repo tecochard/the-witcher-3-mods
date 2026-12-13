@@ -107,6 +107,8 @@ def write_zip(output, bundle):
     }
     for source in sorted((MOD / "content/scripts").glob("*.ws")):
         files[f"{content}/scripts/{source.name}"] = source.read_bytes()
+    for source in sorted((ROOT / "docs/screenshots").glob("*.webp")):
+        files[source.relative_to(ROOT).as_posix()] = source.read_bytes()
 
     output.mkdir(parents=True, exist_ok=True)
     archive = output / f"FourPotions-{VERSION}.zip"
