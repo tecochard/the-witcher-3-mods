@@ -103,6 +103,7 @@ def write_zip(output, bundle):
         f"{content}/{bundle_name}": bundle,
         f"{content}/metadata.store": make_metadata_store([(bundle_name, bundle)]),
         "README.md": (ROOT / "README.md").read_bytes(),
+        "LICENSE": (ROOT / "LICENSE").read_bytes(),
         "patch_input.py": (ROOT / "patch_input.py").read_bytes(),
     }
     for source in sorted((MOD / "content/scripts").glob("*.ws")):

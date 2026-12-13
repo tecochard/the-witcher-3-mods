@@ -4,6 +4,8 @@ Use the D-pad to drink four different potions. Each inventory slot shows its sho
 
 Tested with **The Witcher 3 Remastered 5.02** on **Steam under Linux with Proton**.
 
+This is an unofficial fan mod. It is not approved or endorsed by CD PROJEKT RED.
+
 ## Screenshots
 
 **Inventory:** Each consumable slot shows its D-pad shortcut in the top-left corner.
@@ -74,3 +76,9 @@ Git does not track the original Flash files or the generated ZIP. If a game upda
 ## Use of AI
 
 I used ChatGPT to help write the code, patch the UI, and package the mod. I chose the layout and tested the mod in game.
+
+## License
+
+The original mod code is available under the [MIT License](LICENSE). Code and assets from The Witcher 3, including the game content shown in the screenshots and the game assets in the release ZIP, belong to CD PROJEKT RED. The MIT license does not apply to them. See the [CD PROJEKT RED Fan Content Guidelines](https://www.cdprojektred.com/en/fan-content).
+
+[Smooth UI Remastered](https://github.com/exscape/SmoothUIRemastered/blob/a1c44f9dacb916d8b41c6ac4faa0f7622ff40480/LICENSE.txt) has its own license.
