@@ -1,0 +1,4 @@
+* text=auto eol=lf
+
+# Blank context lines in unified patches can carry a leading space.
+patches/*.patch -whitespace

@@ -1,0 +1,95 @@
+--- a/scripts/red/game/witcher3/menus/inventory_menu/ModulePaperdoll.as
++++ b/scripts/red/game/witcher3/menus/inventory_menu/ModulePaperdoll.as
+@@ -1,8 +1,16 @@
+ package red.game.witcher3.menus.inventory_menu
+ {
+    import flash.display.MovieClip;
++   import flash.display.Graphics;
++   import flash.display.Shape;
++   import flash.display.Sprite;
++   import flash.events.Event;
++   import flash.geom.Point;
++   import flash.geom.Rectangle;
+    import flash.text.TextField;
+    import red.core.events.GameEvent;
++   import red.game.witcher3.events.ControllerChangeEvent;
++   import red.game.witcher3.managers.InputManager;
+    import red.game.witcher3.slots.SlotPaperdoll;
+    import red.game.witcher3.utils.CommonUtils;
+    import scaleform.clik.constants.InputValue;
+@@ -80,6 +88,8 @@
+       protected var _moduleDisplayName:String = "";
+ 
+       protected var _sectionsData:Array = [];
++
++      private var _potionShortcuts:Sprite;
+ 
+       public function ModulePaperdoll()
+       {
+@@ -106,6 +116,66 @@
+          dispatchEvent(new GameEvent(GameEvent.REGISTER,"inventory.grid.paperdoll.petards",[this.handlePetardsSlotsNameSet]));
+          dispatchEvent(new GameEvent(GameEvent.REGISTER,"inventory.grid.paperdoll.masks",[this.handleMasksSlotsNameSet]));
+          this.updateSectionBorders();
++
++         this._potionShortcuts = new Sprite();
++         this._potionShortcuts.mouseEnabled = false;
++         this._potionShortcuts.mouseChildren = false;
++         this.addChild(this._potionShortcuts);
++
++         // Consumable slots are numbered down each column, not across the rows.
++         this.addPotionShortcut(this.mcPaperDollSlot5,0);
++         this.addPotionShortcut(this.mcPaperDollSlot19,90);
++         this.addPotionShortcut(this.mcPaperDollSlot20,180);
++         this.addPotionShortcut(this.mcPaperDollSlot6,270);
++
++         InputManager.getInstance().addEventListener(ControllerChangeEvent.CONTROLLER_CHANGE,this.updatePotionShortcuts,false,0,true);
++         this.updatePotionShortcuts();
++      }
++
++      private function updatePotionShortcuts(event:Event = null) : void
++      {
++         this._potionShortcuts.visible = InputManager.getInstance().isGamepad();
++      }
++
++      private function addPotionShortcut(slot:SlotPaperdoll,direction:int) : void
++      {
++         var slotRect:Rectangle = slot.getSlotRect();
++         var point:Point = this.globalToLocal(slot.localToGlobal(new Point(slotRect.x + 13,slotRect.y + 13)));
++         var badge:Shape = new Shape();
++         badge.x = point.x;
++         badge.y = point.y;
++         badge.rotation = direction;
++         badge.scaleX = badge.scaleY = 0.67;
++         var shape:Graphics = badge.graphics;
++
++         shape.lineStyle(1.2,0x847963);
++         shape.beginFill(0x121310);
++         shape.moveTo(-5,-13);
++         shape.lineTo(5,-13);
++         shape.lineTo(5,-5);
++         shape.lineTo(13,-5);
++         shape.lineTo(13,5);
++         shape.lineTo(5,5);
++         shape.lineTo(5,13);
++         shape.lineTo(-5,13);
++         shape.lineTo(-5,5);
++         shape.lineTo(-13,5);
++         shape.lineTo(-13,-5);
++         shape.lineTo(-5,-5);
++         shape.lineTo(-5,-13);
++         shape.endFill();
++
++         shape.lineStyle();
++         shape.beginFill(0xEAD8B2);
++         shape.drawRect(-5,-13,10,10);
++         shape.endFill();
++
++         shape.lineStyle(1.5,0x332C21);
++         shape.moveTo(-2.8,-7.7);
++         shape.lineTo(0,-10.8);
++         shape.lineTo(2.8,-7.7);
++
++         this._potionShortcuts.addChild(badge);
+       }
+ 
+       public function get previewMode() : Boolean

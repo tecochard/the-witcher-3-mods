@@ -1,0 +1,3 @@
+[submodule "smoothui"]
+	path = tools/smoothui
+	url = https://github.com/exscape/SmoothUIRemastered.git

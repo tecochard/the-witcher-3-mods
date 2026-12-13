@@ -1,0 +1,100 @@
+--- a/scripts/red/game/witcher3/hud/modules/HudModuleItemInfo.as
++++ b/scripts/red/game/witcher3/hud/modules/HudModuleItemInfo.as
+@@ -3,6 +3,7 @@
+    import flash.display.MovieClip;
+    import flash.events.Event;
+    import flash.events.TimerEvent;
++   import flash.geom.Point;
+    import red.core.constants.KeyCode;
+    import red.core.events.GameEvent;
+    import red.game.witcher3.controls.InputFeedbackButton;
+@@ -71,6 +72,12 @@
+       public var cachedY:int;
+ 
+       private var _radialMenuOn:Boolean = false;
++
++      private var _fourPotionsMode:Boolean = false;
++
++      private var _potionRow2:Point;
++      private var _potionRow3:Point;
++      private var _potionRow4:Point;
+ 
+       public function HudModuleItemInfo()
+       {
+@@ -87,16 +94,15 @@
+ 
+       public function setRadialMenuOn(param1:Boolean) : void
+       {
+-         var _loc2_:Boolean = InputManager.getInstance().isGamepad();
+          this._radialMenuOn = param1;
+-         this.mcKbOilSteel.visible = this._radialMenuOn && !_loc2_;
+-         this.mcKbOilSilver.visible = this._radialMenuOn && !_loc2_;
+-         this.btnSwitchHintOilsKB.visible = !_loc2_ && this._radialMenuOn;
+-         this.btnSwitchHintBackgroundOilsKB.visible = !_loc2_ && this._radialMenuOn;
+-         this.btnSwitchHintDoubleTap.visible = _loc2_ && this._radialMenuOn;
+-         this.btnSwitchHintBackgroundDoubleTap.visible = _loc2_ && this._radialMenuOn;
+-         this.btnSwitchHintOils.visible = _loc2_ && this._radialMenuOn;
+-         this.btnSwitchHintBackgroundOils.visible = _loc2_ && this._radialMenuOn;
++         this._showHint = param1;
++         this.updateHints();
++      }
++
++      public function setFourPotionsMode(active:Boolean) : void
++      {
++         this._fourPotionsMode = active;
++         this.updateHints();
+       }
+ 
+       override public function get moduleName() : String
+@@ -116,6 +122,9 @@
+          this.btnSwitchHintDoubleTap.label = "[[hud_equip_potions]]";
+          this.btnSwitchHintDoubleTap.setDataFromStage(NavigationCode.DPAD_UP_DOWN,-1,-1,300,false,true);
+          this.cachedY = this.btnSwitchHint.y;
++         this._potionRow2 = new Point(this.mcKbPotion2.x,this.mcKbPotion2.y);
++         this._potionRow3 = new Point(this.mcKbPotion3.x,this.mcKbPotion3.y);
++         this._potionRow4 = new Point(this.mcKbPotion4.x,this.mcKbPotion4.y);
+          visible = true;
+          alpha = 0;
+          this.updateHints();
+@@ -126,6 +135,22 @@
+       protected function updateHints(param1:Event = null) : void
+       {
+          var _loc2_:Boolean = InputManager.getInstance().isGamepad();
++         var showFourGamepadSlots:Boolean = _loc2_ && this._fourPotionsMode && !this._radialMenuOn;
++         var showPairedSlots:Boolean = _loc2_ && !showFourGamepadSlots;
++
++         // Keep each item and shortcut together, using the existing slanted row positions.
++         if(this._potionRow2)
++         {
++            var leftPosition:Point = showFourGamepadSlots ? this._potionRow4 : this._potionRow2;
++            var rightPosition:Point = showFourGamepadSlots ? this._potionRow2 : this._potionRow3;
++            var downPosition:Point = showFourGamepadSlots ? this._potionRow3 : this._potionRow4;
++            this.mcKbPotion2.x = leftPosition.x;
++            this.mcKbPotion2.y = leftPosition.y;
++            this.mcKbPotion3.x = rightPosition.x;
++            this.mcKbPotion3.y = rightPosition.y;
++            this.mcKbPotion4.x = downPosition.x;
++            this.mcKbPotion4.y = downPosition.y;
++         }
+          this.btnSwitchHint.visible = _loc2_ && this._showHint;
+          this.btnSwitchHintBackground.visible = _loc2_ && this._showHint;
+          this.btnSwitchHintDoubleTap.visible = _loc2_ && this._showHint;
+@@ -140,12 +165,12 @@
+          this.btnSwitchHintBackgroundDoubleTap.y = this.btnSwitchHintDoubleTap.y;
+          this.btnSwitchHint.y = this.btnSwitchHintDoubleTap.y - this.btnSwitchHintOils.height * 0.65;
+          this.btnSwitchHintBackground.y = this.btnSwitchHint.y;
+-         this.mcPotionSlot1.visible = _loc2_;
+-         this.mcPotionSlot2.visible = _loc2_;
+-         this.mcKbPotion1.visible = !_loc2_;
+-         this.mcKbPotion2.visible = !_loc2_;
+-         this.mcKbPotion3.visible = !_loc2_;
+-         this.mcKbPotion4.visible = !_loc2_;
++         this.mcPotionSlot1.visible = showPairedSlots;
++         this.mcPotionSlot2.visible = showPairedSlots;
++         this.mcKbPotion1.visible = !showPairedSlots;
++         this.mcKbPotion2.visible = !showPairedSlots;
++         this.mcKbPotion3.visible = !showPairedSlots;
++         this.mcKbPotion4.visible = !showPairedSlots;
+          this.mcKbOilSteel.visible = this._radialMenuOn && !_loc2_;
+          this.mcKbOilSilver.visible = this._radialMenuOn && !_loc2_;
+       }
